@@ -16,3 +16,13 @@ dkc:
 # Perform formatting and linting
 fmt:
     cargo clippy --fix --workspace --allow-dirty --allow-staged --all-targets && cargo fmt
+
+# Genera los PDF de md/ en out/ (vía Docker)
+gen:
+    mkdir -p out
+    docker build -t mdpdf .
+    docker run --rm \
+        -v $(pwd)/md:/app/md:ro \
+        -v $(pwd)/assets:/app/assets:ro \
+        -v $(pwd)/out:/app/out \
+        mdpdf
