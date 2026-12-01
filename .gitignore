@@ -2,5 +2,5 @@
 /out
 .DS_Store
 
-!md/YYYY-MM-DD Titulo.md
 md/*.md
+!md/YYYY-MM-DD-Titulo.md
